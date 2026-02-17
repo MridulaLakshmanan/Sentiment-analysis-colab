@@ -71,93 +71,77 @@ Used:
 
 ```python
 TfidfVectorizer(max_features=2500, min_df=2, max_df=0.8)
-Converted text into numerical vectors.
+##  Feature Engineering
 
-5️⃣ Train-Test Split
+Converted Tamil text data into numerical vectors using:
 
-90% Training Data
+`TfidfVectorizer(max_features=2500, min_df=2, max_df=0.8)`
 
-10% Testing Data
+This transforms textual data into machine-readable numerical format.
 
-Random state = 0
+---
 
-6️⃣ Model Training
+##  Train-Test Split
+
+- 90% Training Data  
+- 10% Testing Data  
+- `random_state = 0` (for reproducibility)
+
+---
+
+##  Model Training
 
 Used:
 
-RandomForestClassifier(n_estimators=200)
+`RandomForestClassifier(n_estimators=200)`
 
-7️⃣ Model Evaluation
+The model was trained on TF-IDF features extracted from Tamil comments.
 
-Classification Report
+---
 
-Confusion Matrix
+## Model Evaluation
 
-Accuracy Score
+The following metrics were used to evaluate performance:
 
-8️⃣ Model Saving
+- Classification Report
+- Confusion Matrix
+- Accuracy Score
 
-Saved:
+These metrics measure precision, recall, F1-score, and overall classification accuracy.
 
-Trained model (trained_model.sav)
+---
 
-TF-IDF vectorizer (vectorizer.sav)
+##  Model Saving
 
-Using pickle
+Saved trained components using `pickle`:
 
-9️⃣ Model Deployment Testing
+- Trained model → `trained_model.sav`
+- TF-IDF vectorizer → `vectorizer.sav`
 
-Loaded saved model and predicted sentiment for new Tamil text:
+This allows the model to be reused without retraining.
 
-Example:
+---
 
+##  Model Deployment Testing
+
+Loaded the saved model and vectorizer to predict sentiment for new Tamil text.
+
+### Example Input:
 "அருமையாக படம் எடுத்திருக்காங்க"
 
-📊 Example Prediction
+
+### Example Prediction Code:
+
+```python
 X_new = "அருமையாக படம் எடுத்திருக்காங்க"
+X_vect = vectorizer_model.transform([X_new])
 prediction = loaded_model.predict(X_vect)
 print(prediction)
 
-⚙️ Installation
+
+
+###⚙️ Installation
 
 Install required packages:
 
 pip install numpy pandas nltk scikit-learn matplotlib seaborn vaaniNLP
-
-▶️ How to Run
-
-Open in Google Colab
-
-Upload dataset
-
-Run cells sequentially
-
-Model will train and evaluate
-
-Saved .sav files will be generated
-
-📈 Model Performance
-
-Performance metrics printed:
-
-Accuracy Score
-
-Precision
-
-Recall
-
-F1 Score
-
-Confusion Matrix
-
-🚀 Future Improvements
-
-Use Deep Learning (LSTM / BiLSTM)
-
-Use BERT for Tamil
-
-Deploy using Flask or FastAPI
-
-Create Web UI
-
-Add real-time API integration
